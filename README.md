@@ -2,7 +2,7 @@
 
 TalentFlow AI is a job board that shows how well a resume fits a job before you apply. Applicants see which skills they match and which are missing. Recruiters see their applicants ranked by fit, with the reasons behind each score.
 
-I built the full app and trained the matching model as a freelance project, delivered in December 2026. This is the finished version and is no longer updated. I continue the work in [Hiremate](https://github.com/lysanderuy/hiremate).
+I built the full app and trained the matching model as a freelance project, delivered in December 2026. The visual theme and much of the product design came from the client. This is the finished version and is no longer updated. I continue the work in [Hiremate](https://github.com/lysanderuy/hiremate).
 
 ## Product overview
 
