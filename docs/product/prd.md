@@ -505,7 +505,7 @@ Calculation:
 
 Training:
 
-- Data: 600 resume and listing pairs, tech roles only, rated 0 to 4 by four raters using one written rubric. The label is the average of the four ratings.
+- Data: 600 resume and listing pairs, tech roles only, rated 0 to 4 by AI agents using one written rubric. The label is that single rating. No human check yet.
 - Split by resume: 420 train, 91 validation and 89 test pairs (about 70, 15 and 15 percent). Validation sets the Ridge penalty. The final model is refit on train and validation. The test set is used once.
 - The pipeline is in `ml/pipeline/*` and runs with `python ml/run.py` (stages: skills, pairs, split, train, export). Export writes `src/lib/matching/model.json`, `src/lib/matching/__fixtures__/golden.json` and `src/db/seeds/skills.json`. These files are regenerated, never edited by hand.
 
@@ -717,14 +717,14 @@ Only a changed description clears it. Title and skills edits do not. The Recruit
 
 Matcher figures come from the latest training run (`ml/outputs/model_card.json`, model v20261016).
 
-| Metric               | Definition                                                                                                       | Target             | Latest | How it is measured            |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------ | ------ | ----------------------------- |
-| Matcher error        | Mean absolute error between the model's rating and the average of the four raters' ratings, on the 89 test pairs | Report only        | 0.64   | `ml/outputs/test_results.csv` |
-| Matcher ranking      | Spearman correlation between the model's rating and the raters' average, on the test set                         | Report only        | 0.67   | `ml/outputs/model_card.json`  |
-| Matcher band match   | Share of test pairs where the model's band (Strong, Fair, Weak) equals the band of the raters' average           | 75 percent or more | 75.3%  | `ml/outputs/model_card.json`  |
-| Matcher within 1     | Share of test pairs where the model's rating is within 1 of the raters' average                                  | Report only        | 79.8%  | `ml/outputs/model_card.json`  |
-| Application fit rate | Share of applications whose band is Strong or Fair                                                               | 60 percent or more |        | Admin dashboard match bands   |
-| Listing activity     | Open listings with at least 1 application, as a share of Open listings                                           | Report only        |        | Admin dashboard               |
+| Metric               | Definition                                                                                                | Target             | Latest | How it is measured            |
+| -------------------- | --------------------------------------------------------------------------------------------------------- | ------------------ | ------ | ----------------------------- |
+| Matcher error        | Mean absolute error between the model's rating and the AI-assigned rating, on the 89 test pairs           | Report only        | 0.64   | `ml/outputs/test_results.csv` |
+| Matcher ranking      | Spearman correlation between the model's rating and the AI-assigned rating, on the test set               | Report only        | 0.67   | `ml/outputs/model_card.json`  |
+| Matcher band match   | Share of test pairs where the model's band (Strong, Fair, Weak) equals the band of the AI-assigned rating | 75 percent or more | 75.3%  | `ml/outputs/model_card.json`  |
+| Matcher within 1     | Share of test pairs where the model's rating is within 1 of the AI-assigned rating                        | Report only        | 79.8%  | `ml/outputs/model_card.json`  |
+| Application fit rate | Share of applications whose band is Strong or Fair                                                        | 60 percent or more |        | Admin dashboard match bands   |
+| Listing activity     | Open listings with at least 1 application, as a share of Open listings                                    | Report only        |        | Admin dashboard               |
 
 ## 10. Future
 
@@ -734,7 +734,7 @@ Not built. None of these are live.
 - Per-listing filtered recruiter CSV export from the Applicants page.
 - Measured performance: instrumentation for the 2 second card, 10 second Preparing and 1 second page targets (6.14), and a 360 pixel layout check.
 - Model comparison on the test set against the hand-made formula (0.4 skills overlap + 0.6 meaning) and an untrained cross-encoder.
-- Rater agreement report on the 600 pairs: exact match, within 1, weighted kappa.
+- Human check of the AI ratings: a person re-rates 40 to 50 pairs, reported as exact match, within 1 and weighted kappa.
 - Resume read rate check on 30 text-based PDFs (target 95 percent).
 - Usability tests: task success (90 percent) and screening effort (shortlist 3 of 20 in under 5 minutes).
 - Email or push notifications of any kind, other than the auth provider's confirmation and reset emails.
