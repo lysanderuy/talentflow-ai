@@ -1,7 +1,8 @@
-# TalentFlow AI: PRD
+# TalentFlow AI product requirements
 
-Version: v1.5. Date: 2026-11-19. Describes the live product. Unbuilt items are in section 10, Future.
-Companion file: `brief.md` (brand, positioning, audience). Terms here match that file.
+[Documentation](README.md) · [Product brief](product-brief.md) · [Architecture](architecture.md)
+
+These requirements describe the product as built. Unbuilt ideas are in [section 10](#10-future).
 
 ## 0. Glossary
 
@@ -177,12 +178,12 @@ Each flow lists steps and acceptance criteria. Every criterion is a checkable co
 
 Acceptance criteria:
 
-- [ ] The form requires display name (2 to 80 characters), a valid email and a password of at least 8 characters.
-- [ ] Role choices on Sign up are Applicant and Recruiter only.
-- [ ] A duplicate email shows "An account with this email already exists." and creates no account.
-- [ ] A new Applicant has account status Active.
-- [ ] With confirmation on, login before confirming is blocked with "Check your email to confirm your account."
-- [ ] After sign up, the Applicant lands on the Applicant dashboard.
+- The form requires display name (2 to 80 characters), a valid email and a password of at least 8 characters.
+- Role choices on Sign up are Applicant and Recruiter only.
+- A duplicate email shows "An account with this email already exists." and creates no account.
+- A new Applicant has account status Active.
+- With confirmation on, login before confirming is blocked with "Check your email to confirm your account."
+- After sign up, the Applicant lands on the Applicant dashboard.
 
 ### FL-02 Log in, log out, reset password
 
@@ -192,12 +193,12 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- [ ] A wrong email or password shows "Email or password is incorrect." and does not say which one.
-- [ ] Applicant lands on the Applicant dashboard, Recruiter on the Recruiter dashboard, Administrator on the Administrator dashboard.
-- [ ] A Suspended user cannot log in and sees "This account is suspended."
-- [ ] Logging out ends the session and returns to the landing page.
-- [ ] Forgot password always shows "If this email has an account, a reset link is on the way." whether or not the email exists.
-- [ ] A logged-out visitor who opens a dashboard page is sent to Login. A logged-in user who opens another role's page is sent to their own dashboard.
+- A wrong email or password shows "Email or password is incorrect." and does not say which one.
+- Applicant lands on the Applicant dashboard, Recruiter on the Recruiter dashboard, Administrator on the Administrator dashboard.
+- A Suspended user cannot log in and sees "This account is suspended."
+- Logging out ends the session and returns to the landing page.
+- Forgot password always shows "If this email has an account, a reset link is on the way." whether or not the email exists.
+- A logged-out visitor who opens a dashboard page is sent to Login. A logged-in user who opens another role's page is sent to their own dashboard.
 
 ### FL-03 Sign up as a Recruiter and get approved
 
@@ -210,15 +211,15 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- [ ] Company name is required (2 to 120 characters) and creates the Company.
-- [ ] Job title is required (up to 100 characters).
-- [ ] A new Recruiter has account status Pending.
-- [ ] A Pending or Rejected Recruiter can log in and sees the status page, but cannot reach the recruiter console or applicant-only jobs.
-- [ ] The Approvals queue lists Pending Recruiters oldest first with display name, email, company name and sign up date.
-- [ ] Approve asks for confirmation, then sets Active. Reject asks for an optional reason up to 300 characters.
-- [ ] After approval the Recruiter can open Post a listing on the next page load.
-- [ ] "Ask for another review" returns the account to Pending, clears the rejection reason, sets review_requested_at, and the Recruiter reappears in the Approvals queue.
-- [ ] A second review request within 24 hours of the last one is refused with "You can request another review 24 hours after your last request."
+- Company name is required (2 to 120 characters) and creates the Company.
+- Job title is required (up to 100 characters).
+- A new Recruiter has account status Pending.
+- A Pending or Rejected Recruiter can log in and sees the status page, but cannot reach the recruiter console or applicant-only jobs.
+- The Approvals queue lists Pending Recruiters oldest first with display name, email, company name and sign up date.
+- Approve asks for confirmation, then sets Active. Reject asks for an optional reason up to 300 characters.
+- After approval the Recruiter can open Post a listing on the next page load.
+- "Ask for another review" returns the account to Pending, clears the rejection reason, sets review_requested_at, and the Recruiter reappears in the Approvals queue.
+- A second review request within 24 hours of the last one is refused with "You can request another review 24 hours after your last request."
 
 ### FL-04 Add or replace a resume
 
@@ -230,20 +231,20 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- [ ] The file must be a PDF of at most 4 MB and 30 pages with selectable text. Other file types are rejected with "Upload a PDF file."
-- [ ] A larger PDF shows "PDF files can be up to 4 MB."
-- [ ] A PDF over 30 pages is treated as unreadable and shows "We could not read text from this file. Upload a text-based PDF."
-- [ ] A scanned PDF, or one with fewer than 200 readable characters, shows "We could not read text from this file. Upload a text-based PDF."
-- [ ] The text read from the PDF must be 200 to 200,000 characters. Otherwise the upload is rejected with "A resume needs at least 200 characters." or "This resume is too long."
-- [ ] The original PDF is stored in the database (`resume_files`). The extracted text is never shown to the applicant or to recruiters.
-- [ ] The resume is saved as soon as the PDF is read. There is no text box to edit.
-- [ ] Uploading a new PDF replaces the old resume. The Applicant never has more than one. The old file is deleted unless an existing application uses it.
-- [ ] My resume shows an "Open resume (PDF)" button that opens the stored PDF in a new tab.
-- [ ] After saving, the resume is Ready only when skills were found and the embedding was stored. The design target is within 10 seconds for a typical resume (see 6.14).
-- [ ] Otherwise the state is Failed and the page shows "We could not process your resume. Try saving again." with a Retry button.
-- [ ] Retry prepares the stored resume again without a new upload. It can be used once every 30 seconds.
-- [ ] Saving never fails because preparing failed. The resume is kept as Failed.
-- [ ] Existing applications keep their snapshot and PDF and are not changed.
+- The file must be a PDF of at most 4 MB and 30 pages with selectable text. Other file types are rejected with "Upload a PDF file."
+- A larger PDF shows "PDF files can be up to 4 MB."
+- A PDF over 30 pages is treated as unreadable and shows "We could not read text from this file. Upload a text-based PDF."
+- A scanned PDF, or one with fewer than 200 readable characters, shows "We could not read text from this file. Upload a text-based PDF."
+- The text read from the PDF must be 200 to 200,000 characters. Shorter text shows the unreadable message above. Longer text shows "This resume is too long."
+- The original PDF is stored in the database (`resume_files`). The extracted text is never shown to the applicant or to recruiters.
+- The resume is saved as soon as the PDF is read. There is no text box to edit.
+- Uploading a new PDF replaces the old resume. The Applicant never has more than one. The old file is deleted unless an existing application uses it.
+- My resume shows an "Open resume (PDF)" button that opens the stored PDF in a new tab.
+- After saving, the resume is Ready only when skills were found and the embedding was stored. The design target is within 10 seconds for a typical resume (see 6.14).
+- Otherwise the state is Failed and the page shows "We could not process your resume. Try again." with a Retry button.
+- Retry prepares the stored resume again without a new upload. It can be used once every 30 seconds.
+- Saving never fails because the matcher failed. The resume is kept as Failed. If the skills list cannot be read, nothing is saved and the applicant is asked to try again.
+- Existing applications keep their snapshot and PDF and are not changed.
 
 ### FL-05 Browse and search listings
 
@@ -254,14 +255,14 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- [ ] Only listings with status Open, from Active recruiters, appear.
-- [ ] Keyword search matches title, company name and description, ignoring case.
-- [ ] Location filter matches location text, ignoring case. Employment type filter is a single choice or all.
-- [ ] Minimum salary filter shows listings where salary_max is at least the entered amount. Listings with no salary range are left out when this filter is used.
-- [ ] Each card shows title, company, location, employment type and salary range ("Not specified" if none).
-- [ ] Best match sort appears only for an Applicant whose resume is Ready. The filters apply first, then up to 500 of the newest matching listings are scored and sorted by match score, highest first. Listings with no score go last. 10 per page.
-- [ ] An empty result shows "No listings match your search."
-- [ ] A Closed or Removed listing opened by direct link shows "This listing is not open."
+- Only listings with status Open, from Active recruiters, appear.
+- Keyword search matches title, company name and description, ignoring case.
+- Location filter matches location text, ignoring case. Employment type filter is a single choice or all.
+- Minimum salary filter shows listings where salary_max is at least the entered amount. Listings with no salary range are left out when this filter is used.
+- Each card shows title, company, location, employment type and salary range ("Not specified" if none).
+- Best match sort appears only for an Applicant whose resume is Ready. The filters apply first, then up to 500 of the newest matching listings are scored and sorted by match score, highest first. Listings with no score go last. 10 per page.
+- An empty result shows "No listings match your filters."
+- A Closed or Removed listing opened by direct link shows "This listing is not open."
 
 ### FL-06 See the match score on a listing (before applying)
 
@@ -270,18 +271,18 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- [ ] A logged-in Applicant with a Ready resume sees one Match analysis card on the listing page. It shows the AI match score and its band first.
-- [ ] The card also shows a separate skills comparison: "X of Y" skills, with chips for skills matched and skills missing.
-- [ ] The card includes a one-paragraph insight. It comes from the points for skills and for resume content.
-- [ ] The band comes from the server. The cutoffs live in the model file only, never in the page.
-- [ ] A listing with no skills is still scored. The skills part says "This listing has no skills listed, so the score is less reliable."
-- [ ] An Applicant with no resume sees "Add a resume to see your match score." with a link to My resume.
-- [ ] An Applicant whose resume is Failed sees "Your resume is not ready. Open My resume to try again." The skills comparison still shows.
-- [ ] If the listing is not match_ready, the card says "Match score is being prepared. Try again in a moment." The skills comparison still shows.
-- [ ] When an Applicant opens an Open listing that is not match_ready, the server tries to prepare it again, at most once every 30 seconds.
-- [ ] A logged-out visitor sees "Log in as an applicant to see your match score."
-- [ ] Recruiters and Administrators do not see the match score card on listings.
-- [ ] The score never blocks or hides anything. It is a ranking aid (principle 3).
+- A logged-in Applicant with a Ready resume sees one Match analysis card on the listing page. It shows the AI match score and its band first.
+- The card also shows a separate skills comparison: "X of Y" skills, with chips for skills matched and skills missing.
+- The card includes a one-paragraph insight. It comes from the points for skills and for resume content.
+- The band comes from the server. The cutoffs live in the model file only, never in the page.
+- A listing with no skills is still scored. The skills part says "This listing has no skills listed, so the score is less reliable."
+- An Applicant with no resume sees "Add a resume to see your match score." with a link to My resume.
+- An Applicant whose resume is Failed sees "Your resume is not ready. Open My resume to try again." The skills comparison still shows.
+- If the listing is not match_ready, the card says "Match score is being prepared. Try again in a moment." The skills comparison still shows.
+- Opening the listing does not prepare it again. Only its Recruiter can retry.
+- A logged-out visitor cannot open a listing and is sent to Login.
+- Recruiters and Administrators do not see the match score card on listings.
+- The score never blocks or hides anything. It is a ranking aid (principle 3).
 
 ### FL-07 Apply to a listing
 
@@ -292,17 +293,16 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- [ ] Apply is available only to an Applicant with a Ready resume on an Open listing.
-- [ ] An Applicant with no resume is sent to My resume. After saving, they return to the listing.
-- [ ] An Applicant who has an application to this listing that is not Withdrawn sees "You applied on <date>" instead of Apply.
-- [ ] An Applicant whose resume has no stored PDF sees "Upload your resume PDF again before applying."
-- [ ] Apply is blocked with "This listing is still being prepared. Try again in a moment." while the listing is not match_ready.
-- [ ] Apply is blocked with "Your resume is not ready. Save it again before applying." while the resume is not Ready.
-- [ ] On confirm, the application stores the resume snapshot (the PDF and its text), skills matched, skills missing, match score, band, model version and breakdown. Every application therefore has a score.
-- [ ] The application starts as Submitted with applied_at set.
-- [ ] A low match score never blocks applying. Weak applications are allowed.
-- [ ] If the listing was closed meanwhile, the confirm fails with "This listing is no longer open." and no application is created.
-- [ ] After applying, the Applicant sees "Application sent."
+- Apply is available only to an Applicant with a Ready resume on an Open listing.
+- An Applicant with no resume is sent to My resume. After uploading one, they open the listing again to apply.
+- An Applicant who has an application to this listing that is not Withdrawn sees "You applied on <date>" instead of Apply.
+- Apply is blocked with "This listing is still being prepared. Try again in a moment." while the listing is not match_ready.
+- Apply is blocked with "Your resume is not ready. Save it again before applying." while the resume is not Ready.
+- On confirm, the application stores the resume snapshot (the PDF and its text), skills matched, skills missing, match score, band, model version and breakdown. Every application therefore has a score.
+- The application starts as Submitted with applied_at set.
+- A low match score never blocks applying. Weak applications are allowed.
+- If the listing was closed meanwhile, the confirm fails with "This listing is no longer open." and no application is created.
+- After applying, the Applicant sees "Application sent."
 
 ### FL-08 Track and withdraw an application
 
@@ -313,12 +313,12 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- [ ] The list shows only the logged-in Applicant's applications, newest first.
-- [ ] Status changes made by the recruiter show here on the next page load. The Applicant sees the real status, including Interview. The status filter and counts list Interview separately from Shortlisted.
-- [ ] Withdraw is available for Submitted, Viewed, Shortlisted and Interview. It is not available for Rejected or Withdrawn.
-- [ ] Withdraw asks for confirmation. After it, status is Withdrawn and cannot be undone.
-- [ ] After Withdrawn, the Applicant can apply to the same listing again while it is Open. The withdrawn application stays as it was.
-- [ ] Applications to Closed or Removed listings stay visible.
+- The list shows only the logged-in Applicant's applications, newest first.
+- Status changes made by the recruiter show here on the next page load. The Applicant sees the real status, including Interview. The status filter and counts list Interview separately from Shortlisted.
+- Withdraw is available for Submitted, Viewed, Shortlisted and Interview. It is not available for Rejected or Withdrawn.
+- Withdraw asks for confirmation. After it, status is Withdrawn and cannot be undone.
+- After Withdrawn, the Applicant can apply to the same listing again while it is Open. The withdrawn application stays as it was.
+- Applications to Closed or Removed listings stay visible.
 
 ### FL-09 Post a listing
 
@@ -330,15 +330,15 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- [ ] Only an Active Recruiter can open the form.
-- [ ] Title, description, location and employment type are required and follow the limits in section 4.
-- [ ] If salary is entered, both minimum and maximum are required and the minimum is not above the maximum. Otherwise show "Enter both amounts, with the minimum at or below the maximum."
-- [ ] Suggested skills come from active skills in the skills list, found in the title and description. The Recruiter can add skills from the skills list and remove suggested ones. At least 3 and up to 30.
-- [ ] The Recruiter cannot add a skill that is not in the skills list.
-- [ ] After Publish, status is Open and the listing appears in Jobs.
-- [ ] The listing's match_ready becomes true once the description embedding is stored. If preparing fails or the matcher is not configured, the listing still saves and stays not ready.
-- [ ] While a listing is not ready, the Recruiter sees "Preparing" with a Retry button. Retry can be used once every 30 seconds.
-- [ ] The listing is linked to the Recruiter's Company.
+- Only an Active Recruiter can open the form.
+- Title, description, location and employment type are required and follow the limits in section 4.
+- If salary is entered, both minimum and maximum are required and the minimum is not above the maximum. Otherwise show "Enter both amounts, with the minimum at or below the maximum."
+- Suggested skills come from active skills in the skills list, found in the title and description. The Recruiter can add skills from the skills list and remove suggested ones. At least 3 and up to 30.
+- The Recruiter cannot add a skill that is not in the skills list.
+- After Publish, status is Open and the listing appears in Jobs.
+- The listing's match_ready becomes true once the description embedding is stored. If preparing fails or the matcher is not configured, the listing still saves and stays not ready.
+- While a listing is not ready, the Recruiter sees "Preparing" with a Retry button. Retry can be used once every 30 seconds.
+- The listing is linked to the Recruiter's Company.
 
 ### FL-10 Edit, close, reopen or delete a listing
 
@@ -347,14 +347,14 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- [ ] A Recruiter can act only on their own listings.
-- [ ] Edit changes any field. After a description change, match_ready is false until the listing is prepared again. A title or skills change does not change match_ready.
-- [ ] Editing a listing does not change existing applications or their stored match scores.
-- [ ] Close sets status Closed. The listing leaves Jobs and Apply is blocked. Applications stay.
-- [ ] Reopen sets a Closed listing back to Open. It does not work on a Removed listing.
-- [ ] Delete is available only when the listing has zero applications. Otherwise it is disabled with "Close this listing instead. It has applications."
-- [ ] Delete asks for confirmation and removes the listing permanently.
-- [ ] My listings shows each listing's status and number of applications.
+- A Recruiter can act only on their own listings.
+- Edit changes any field. After a description change, match_ready is false until the listing is prepared again. A title or skills change does not change match_ready.
+- Editing a listing does not change existing applications or their stored match scores.
+- Close sets status Closed. The listing leaves Jobs and Apply is blocked. Applications stay.
+- Reopen sets a Closed listing back to Open. It does not work on a Removed listing.
+- Delete is available only when the listing has zero applications. Otherwise it is disabled with "Close this listing instead. It has applications."
+- Delete asks for confirmation and removes the listing permanently.
+- My listings shows each listing's status and number of applications.
 
 ### FL-11 Review applicants
 
@@ -365,17 +365,17 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- [ ] Only the listing's own Recruiter can open its Applicants page.
-- [ ] The default order is match score, highest first. The Recruiter can switch to Newest first.
-- [ ] Each row shows applicant display name, match score, band, status, applied date. Ranking and the band filter use the score and band saved at submission.
-- [ ] The Recruiter can filter by status and by band.
-- [ ] Opening an application shows an "Open resume (PDF)" button and the same Match analysis card the applicant saw, built from the saved score and breakdown: score, band, skills comparison and insight. The extracted text is not shown.
-- [ ] Opening a Submitted application sets status Viewed and viewed_at, once.
-- [ ] The Recruiter can set status to Viewed, Shortlisted, Interview or Rejected, in any order among those four.
-- [ ] Setting Interview records no date, sends no invite and sends no message. It only changes the status. The Applicant sees Interview as the status.
-- [ ] The Recruiter cannot set Submitted or Withdrawn.
-- [ ] A Withdrawn application stays in the list, marked Withdrawn, and its status cannot be changed.
-- [ ] Applicant email is visible to the Recruiter only for that listing's applications.
+- Only the listing's own Recruiter can open its Applicants page.
+- The default order is match score, highest first. The Recruiter can switch to Newest first.
+- Each row shows applicant display name, match score, band, status, applied date. Ranking and the band filter use the score and band saved at submission.
+- The Recruiter can filter by status and by band.
+- Opening an application shows an "Open resume (PDF)" button and the same Match analysis card the applicant saw, built from the saved score and breakdown: score, band, skills comparison and insight. The extracted text is not shown.
+- Opening a Submitted application sets status Viewed and viewed_at, once.
+- The Recruiter can set status to Viewed, Shortlisted, Interview or Rejected, in any order among those four.
+- Setting Interview records no date, sends no invite and sends no message. It only changes the status. The Applicant sees Interview as the status.
+- The Recruiter cannot set Submitted or Withdrawn.
+- A Withdrawn application stays in the list, marked Withdrawn, and its status cannot be changed.
+- Applicant email is visible to the Recruiter only for that listing's applications.
 
 ### FL-12 Recruiter dashboard
 
@@ -383,11 +383,11 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- [ ] The dashboard shows: open listings, total applications across own listings, applications with status Shortlisted, applications with status Interview, applications awaiting review (Submitted), and applications received in the last 7 days.
-- [ ] The dashboard lists the most recent applications across own listings, with applicant name, listing title, match score, band and status.
-- [ ] A Recruiter sees only their own data.
-- [ ] The dashboard offers a CSV export of the latest application for each applicant across the Recruiter's own listings. It includes listing title, applicant name and email, match score, band, status and applied date.
-- [ ] A Pending or Rejected Recruiter sees the status page (`/dashboard/recruiter/status`) instead: "Awaiting approval." or "Your account was not approved." with the reason and the "Ask for another review" button (FL-03).
+- The dashboard shows: open listings, total applications across own listings, applications with status Shortlisted, applications with status Interview, applications awaiting review (Submitted), and applications received in the last 7 days.
+- The dashboard lists the most recent applications across own listings, with applicant name, listing title, match score, band and status.
+- A Recruiter sees only their own data.
+- The dashboard offers a CSV export of the latest application for each applicant across the Recruiter's own listings. It includes listing title, applicant name and email, match score, band, status and applied date.
+- A Pending or Rejected Recruiter sees the status page (`/dashboard/recruiter/status`) instead: "Awaiting approval." or "Your account was not approved." with the reason and the "Ask for another review" button (FL-03).
 
 ### FL-13 Administrator: manage users
 
@@ -397,15 +397,15 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- [ ] Only an Administrator can open Users.
-- [ ] The list shows display name, email, role, account status, sign up date, 20 per page.
-- [ ] Opening a row shows a user drawer with the account details and the actions that apply to it.
-- [ ] Suspend asks for confirmation and saves the prior account status in suspended_from. A Suspended user is logged out on their next request and cannot log in.
-- [ ] While a Recruiter is Suspended, their Open listings are hidden from Jobs. Their status stays Open and they return when the Recruiter is reactivated. Applications on those listings show "Listing closed" to the Applicant.
-- [ ] Reactivate restores the status saved in suspended_from and clears it. If none is saved, it sets Active for an Applicant, and for a Recruiter Active if approved_at is set or Pending if it is empty.
-- [ ] An Administrator cannot suspend their own account.
-- [ ] Administrators cannot read resumes or application contents from Users.
-- [ ] Approve and reject actions for Pending recruiters are the ones in FL-03.
+- Only an Administrator can open Users.
+- The list shows display name, email, role, account status, sign up date, 20 per page.
+- Opening a row shows a user drawer with the account details and the actions that apply to it.
+- Suspend asks for confirmation and saves the prior account status in suspended_from. A Suspended user is logged out on their next request and cannot log in.
+- While a Recruiter is Suspended, their Open listings are hidden from Jobs. Their status stays Open and they return when the Recruiter is reactivated. Applications on those listings show "Listing closed" to the Applicant.
+- Reactivate restores the status saved in suspended_from and clears it. If none is saved, it sets Active for an Applicant, and for a Recruiter Active if approved_at is set or Pending if it is empty.
+- An Administrator cannot suspend their own account.
+- Administrators cannot read resumes or application contents from Users.
+- Approve and reject actions for Pending recruiters are the ones in FL-03.
 
 ### FL-14 Administrator: moderate listings
 
@@ -415,12 +415,12 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- [ ] The Administrator sees listings in all statuses, 20 per page.
-- [ ] Opening a row shows a listing drawer with the listing details and the remove or restore action.
-- [ ] Remove sets status Removed, with an optional reason up to 300 characters. The listing leaves Jobs and Apply is blocked.
-- [ ] A Removed listing cannot be reopened by its Recruiter. The Recruiter sees "Removed by an administrator." with the reason.
-- [ ] Restore sets a Removed listing to Closed. The Recruiter can then reopen it.
-- [ ] Applications on a Removed listing stay visible to the Applicant and the Recruiter.
+- The Administrator sees listings in all statuses, 20 per page.
+- Opening a row shows a listing drawer with the listing details and the remove or restore action.
+- Remove sets status Removed, with an optional reason up to 300 characters. The listing leaves Jobs and Apply is blocked.
+- A Removed listing cannot be reopened by its Recruiter. The Recruiter sees "Removed by an administrator." with the reason.
+- Restore sets a Removed listing to Closed. The Recruiter can then reopen it.
+- Applications on a Removed listing stay visible to the Applicant and the Recruiter.
 
 ### FL-15 Administrator: platform dashboard and export
 
@@ -429,15 +429,15 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- [ ] The dashboard shows: users by role and account status, listings by status, applications per day for the last 30 days, average match score and match bands across all applications, the 10 most requested skills across Open listings, the number of Open listings hidden because their Recruiter is not Active, and the model in use (name, version, skill count, training pairs).
-- [ ] A "Needs attention" block shows the count of Pending Recruiters, the count of Open listings with zero applications, and the count of listings not match_ready.
-- [ ] Export Users columns: display name, email, role, account status, sign up date.
-- [ ] Export Listings columns: title, company, recruiter, location, employment type, salary min, salary max, status, created date, application count.
-- [ ] Export Applications columns: listing title, applicant name, match score, band, status, applied date. It does not include resume text or applicant email.
-- [ ] Each file is UTF-8 with a byte order mark and opens correctly in Excel and Google Sheets.
-- [ ] Any cell that starts with =, +, - or @ is prefixed with a single quote so it cannot run as a formula.
-- [ ] Commas, quotes and line breaks inside cells are escaped correctly.
-- [ ] The app downloads the file. If the download fails, a toast shows the error.
+- The dashboard shows: users by role and account status, listings by status, applications per day for the last 30 days, average match score and match bands across all applications, the 10 most requested skills across Open listings, the number of Open listings hidden because their Recruiter is not Active, and the model in use (name, version, skill count, training pairs).
+- A "Needs attention" block shows the count of Pending Recruiters, the count of Open listings with zero applications, and the count of listings not match_ready.
+- Export Users columns: display name, email, role, account status, sign up date.
+- Export Listings columns: title, company, recruiter, location, employment type, salary min, salary max, status, created date, application count.
+- Export Applications columns: listing title, applicant name, match score, band, status, applied date. It does not include resume text or applicant email.
+- Each file is UTF-8 with a byte order mark and opens correctly in Excel and Google Sheets.
+- Any cell that starts with =, +, - or @ is prefixed with a single quote so it cannot run as a formula.
+- Commas, quotes and line breaks inside cells are escaped correctly.
+- The app downloads the file. If the download fails, a toast shows the error.
 
 ### FL-16 Edit profile
 
@@ -447,9 +447,9 @@ Acceptance criteria:
 
 Acceptance criteria:
 
-- [ ] Display name follows the 2 to 80 character rule. Company name follows the 2 to 120 character rule.
-- [ ] Email and role are shown and cannot be changed.
-- [ ] A user can edit only their own profile and company.
+- Display name follows the 2 to 80 character rule. Company name follows the 2 to 120 character rule.
+- Email and role are shown and cannot be changed.
+- A user can edit only their own profile and company.
 
 ## 6. Feature specifications
 
@@ -506,7 +506,7 @@ Calculation:
 Training:
 
 - Data: 600 resume and listing pairs, tech roles only, rated 0 to 4 by AI agents using one written rubric. The label is that single rating. No human check yet.
-- Split by resume: 420 train, 91 validation and 89 test pairs (about 70, 15 and 15 percent). Validation sets the Ridge penalty. The final model is refit on train and validation. The test set is used once.
+- Split by resume: 420 train, 91 validation and 89 test pairs (about 70, 15 and 15 percent). Validation sets the Ridge penalty. The final model is refit on train and validation. The test results have been seen, so any further tuning uses validation only.
 - The pipeline is in `ml/pipeline/*` and runs with `python ml/run.py` (stages: skills, pairs, split, train, export). Export writes `src/lib/matching/model.json`, `src/lib/matching/__fixtures__/golden.json` and `src/db/seeds/skills.json`. These files are regenerated, never edited by hand.
 
 Rules:
@@ -514,7 +514,7 @@ Rules:
 - The score formula (rating times 25) and the band cutoffs are in one config file (`src/lib/matching/model.json`). They can change without retraining. They cannot be changed from inside the product.
 - Years of experience is not an input. Job text in the training data often has its numbers removed, resume dates are hard to read reliably, and 600 labeled pairs are too few to add more inputs without adding noise.
 - Skills matched and skills missing come from the same skills used for the features.
-- Skills missing shows up to 8 names, then "and N more."
+- The Match analysis card shows every matched and missing skill. Job cards show up to 6 skills, then a count of the rest.
 - The match score reads the resume text and listing text only. No other user data is an input.
 - Scores are calculated when asked for, in the app, from the embeddings stored when the resume and listing were saved. No outside call is made at score time.
 - An application stores its own match score at submission. It does not change afterward.
@@ -678,7 +678,7 @@ No resume: the Applicant has no resume yet. Scores and Apply are unavailable.
 | false | No description embedding yet, or the description just changed. Match scores and Apply unavailable for it. |
 | true  | Match scores available.                                                                                   |
 
-Only a changed description clears it. Title and skills edits do not. The Recruiter can retry preparing (once per 30 seconds). When an Applicant opens a not-ready Open listing, the server retries too.
+Only a changed description clears it. Title and skills edits do not. The Recruiter can retry preparing (once per 30 seconds). An Applicant cannot.
 
 **Application status**
 
@@ -711,7 +711,6 @@ Only a changed description clears it. Title and skills edits do not. The Recruit
 | No resume               | "Add a resume to see your match score."                          |
 | Resume Failed           | "Your resume is not ready. Open My resume to try again."         |
 | Listing not match_ready | "Match score is being prepared. Try again in a moment."          |
-| Logged out              | "Log in as an applicant to see your match score."                |
 
 ## 9. Success metrics
 

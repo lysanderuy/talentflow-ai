@@ -5,8 +5,9 @@
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
-Setup steps, the auth flow, and the security model live in `README.md` —
-this file covers binding code rules only.
+The [documentation index](docs/README.md) lists the guides. Setup steps live in
+[development](docs/development.md). The auth flow and security model live in
+[architecture](docs/architecture.md). This file covers binding code rules only.
 
 # Architecture rules (binding)
 
@@ -76,7 +77,7 @@ Current optional integrations:
 
 - `//` only, 1-2 lines, states the current fact — never restates what the
   code already shows, never narrates a past decision.
-- One place per fact: codebase-wide rules live here or in README, not
+- One place per fact: codebase-wide rules live here or in `docs/`, not
   repeated per file.
 - Exception: `// Example X — replace/extend per project.` markers on
   template files (`profiles.ts`, `ui.store.ts`, `use-debounce.ts`, etc.)
