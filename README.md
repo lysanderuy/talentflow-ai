@@ -10,8 +10,8 @@ I built the full app and trained the matching model as a freelance project, deli
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/ranked-applicants.png" alt="Six applicants for a front-end job ranked from 98 to 0, with missing skills and application status"><br>
-  <em>Applicants ranked by score</em>
+  <img src="docs/screenshots/match-analysis.png" alt="A UI developer job with a score of 63, five of six skills matched, Vue.js missing and a short explanation"><br>
+  <em>Match analysis before applying</em>
 </p>
 
 <p align="center">
@@ -20,11 +20,16 @@ I built the full app and trained the matching model as a freelance project, deli
 </p>
 
 <p align="center">
+  <img src="docs/screenshots/ranked-applicants.png" alt="Six applicants for a front-end job ranked from 98 to 0, with missing skills and application status"><br>
+  <em>Applicants ranked by score</em>
+</p>
+
+<p align="center">
   <img src="docs/screenshots/sign-up.png" alt="First sign-up step with a choice between applicant and recruiter"><br>
   <em>Sign-up</em>
 </p>
 
-The people, companies and jobs in these screenshots are made up. The trained model calculated the scores.
+The people, companies and jobs in these screenshots are made up. The trained model calculated the scores, except for the sample on the sign-up page.
 
 ## Product overview
 
