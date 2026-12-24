@@ -4,6 +4,28 @@ TalentFlow AI is a job board that shows how well a resume fits a job before you 
 
 I built the full app and trained the matching model as a freelance project, delivered in December 2026. The visual theme and much of the product design came from the client. This is the finished version and is no longer updated. I continue the work in [Hiremate](https://github.com/lysanderuy/hiremate).
 
+<p align="center">
+  <img src="docs/screenshots/browse-jobs.png" alt="Five open jobs sorted by best match, each with a score, a band and the matched and missing skills"><br>
+  <em>Jobs sorted by best match</em>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/ranked-applicants.png" alt="Six applicants for a front-end job ranked from 98 to 0, with missing skills and application status"><br>
+  <em>Applicants ranked by score</em>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/new-listing.png" alt="A new back-end job with eight skills found in its description, beside a preview for applicants"><br>
+  <em>Skills suggested from a job description</em>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/sign-up.png" alt="First sign-up step with a choice between applicant and recruiter"><br>
+  <em>Sign-up</em>
+</p>
+
+The people, companies and jobs in these screenshots are made up. The trained model calculated the scores.
+
 ## Product overview
 
 A keyword filter can turn away a good applicant who describes the same work in different words. TalentFlow AI compares the meaning of a resume and a listing as well as the skills in each. The score helps people decide where to spend their time. It never blocks an application or rejects anyone.
