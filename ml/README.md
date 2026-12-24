@@ -102,6 +102,12 @@ Before writing, it drops any alias that is also another skill's name (the name w
 
 Before overwriting, export copies the old files to `ml/backups/<timestamp>/`, under the same paths. Copy them back to restore.
 
+## Known limits
+
+- **Tune on validation only.** The test results have already been seen, so choosing settings by them would make the test score unfair.
+- **The model misses Strong matches.** On the 89 test pairs its highest score is 67, and it misses all 12 pairs rated Strong. Only 65 of the 600 pairs are rated 3 or higher.
+- **Saved embeddings do not update themselves.** After changing the embedding model or the text prep, redo the embeddings of saved resumes and listings by hand. There is no script for it.
+
 ## In git
 
 Committed: config, code, `skills.json`, `skills_review.csv`, the ratings, `pairs_features.csv`, `training_dataset.csv`.
