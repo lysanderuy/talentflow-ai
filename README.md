@@ -4,6 +4,9 @@ Job board with AI resume matching (branded TalentFlow AI). Recruiters post
 listings and review applicants ranked by match score; applicants apply with a
 PDF resume. Built on Next.js 16 + Supabase + Drizzle + Zod.
 
+Built as a freelance project and delivered in December 2026. This is the
+finished version and is no longer updated.
+
 - **Recruiters**: approval-gated console (dashboard, listings, applicants with
   band filter and match sort, company profile and application CSV export).
 - **Applicants**: signup/login, resume upload, browse open listings, apply,
